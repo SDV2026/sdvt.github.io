@@ -1,0 +1,587 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Senda de Valientes · Sede Cajicá | Iglesia Cristiana</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        /* ===== PALETA NEGRO, BLANCO Y DORADO ===== */
+        :root {
+            --fondo-principal: #000000;
+            --fondo-card: #0D0D0D;
+            --fondo-secundario: #121212;
+            --dorado: #D4AF37;
+            --dorado-suave: #E8C856;
+            --dorado-fuerte: #C5A028;
+            --texto-blanco: #FFFFFF;
+            --texto-gris-claro: #E8E8E8;
+            --texto-gris-medio: #B0B0B0;
+            --borde-dorado: 1px solid rgba(212, 175, 55, 0.35);
+            --borde-dorado-fuerte: 2px solid rgba(212, 175, 55, 0.6);
+            --sombra-dorada: 0 8px 20px rgba(212, 175, 55, 0.15);
+            --sombra-negra: 0 10px 30px rgba(0, 0, 0, 0.5);
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--fondo-principal);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem;
+            color: var(--texto-blanco);
+        }
+
+        /* Tarjeta principal con bordes definidos */
+        .presentacion-card {
+            max-width: 1000px;
+            width: 100%;
+            background: var(--fondo-card);
+            border-radius: 2rem;
+            overflow: hidden;
+            border: var(--borde-dorado);
+            box-shadow: var(--sombra-negra), var(--sombra-dorada);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .presentacion-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.6), 0 0 15px rgba(212, 175, 55, 0.3);
+        }
+
+        /* Encabezado con borde inferior dorado definido */
+        .header-iglesia {
+            background: linear-gradient(135deg, #080808 0%, #141414 100%);
+            padding: 2.2rem 2.8rem 2rem 2.8rem;
+            color: var(--texto-blanco);
+            border-bottom: 3px solid var(--dorado);
+            position: relative;
+        }
+
+        .header-iglesia::after {
+            content: '';
+            position: absolute;
+            bottom: -3px;
+            left: 0;
+            width: 100%;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--dorado), transparent);
+        }
+
+        .header-iglesia h1 {
+            font-size: 2.3rem;
+            font-weight: 800;
+            letter-spacing: -0.02em;
+            line-height: 1.2;
+            margin-bottom: 0.8rem;
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            flex-wrap: wrap;
+        }
+
+        .header-iglesia h1 i {
+            color: var(--dorado);
+            font-size: 2.3rem;
+            text-shadow: 0 0 5px rgba(212, 175, 55, 0.5);
+        }
+
+        .direccion {
+            font-size: 1.1rem;
+            font-weight: 500;
+            background: rgba(212, 175, 55, 0.08);
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 0.6rem 1.5rem;
+            border-radius: 50px;
+            margin-top: 0.8rem;
+            border: var(--borde-dorado);
+            color: var(--texto-gris-claro);
+        }
+
+        .direccion i {
+            font-size: 1.1rem;
+            color: var(--dorado);
+        }
+
+        /* Botones delineados y claros */
+        .ubicacion-actions {
+            margin-top: 1.5rem;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            align-items: center;
+        }
+        .btn-maps {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.7rem;
+            background: rgba(212, 175, 55, 0.08);
+            border: var(--borde-dorado);
+            padding: 0.7rem 1.5rem;
+            border-radius: 50px;
+            color: var(--texto-blanco);
+            font-weight: 600;
+            text-decoration: none;
+            font-size: 0.9rem;
+            transition: all 0.25s ease;
+            font-family: 'Inter', sans-serif;
+            backdrop-filter: blur(2px);
+        }
+        .btn-maps i {
+            font-size: 1rem;
+            color: var(--dorado);
+        }
+        .btn-maps:hover {
+            background: var(--dorado);
+            color: #000000;
+            border-color: var(--dorado-suave);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(212, 175, 55, 0.3);
+        }
+        .btn-maps:hover i {
+            color: #000000;
+        }
+        .btn-maps.principal {
+            background: var(--dorado);
+            color: #000000;
+            border: none;
+            font-weight: 700;
+            box-shadow: 0 4px 12px rgba(212, 175, 55, 0.4);
+        }
+        .btn-maps.principal i {
+            color: #000000;
+        }
+        .btn-maps.principal:hover {
+            background: var(--dorado-suave);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 16px rgba(212, 175, 55, 0.5);
+        }
+
+        /* Contenido principal */
+        .contenido-principal {
+            padding: 2.5rem 2.8rem;
+            background: var(--fondo-secundario);
+        }
+
+        .familia-badge {
+            background: rgba(212, 175, 55, 0.12);
+            color: var(--dorado);
+            font-weight: 700;
+            font-size: 0.8rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 0.4rem 1.3rem;
+            border-radius: 30px;
+            margin-bottom: 1.8rem;
+            border: var(--borde-dorado);
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+        }
+
+        .mensaje-bienvenida {
+            font-size: 2.2rem;
+            font-weight: 800;
+            line-height: 1.25;
+            margin-bottom: 1.5rem;
+            color: var(--texto-blanco);
+        }
+
+        .mensaje-bienvenida span {
+            display: block;
+            font-weight: 500;
+            font-size: 1.4rem;
+            color: var(--dorado);
+            margin-top: 0.6rem;
+            border-left: 4px solid var(--dorado);
+            padding-left: 1.2rem;
+        }
+
+        /* === BANNER PRINCIPAL: NUESTRAS REUNIONES === */
+        .reuniones-banner {
+            background: linear-gradient(135deg, #0a0a0a 0%, #1a1a1a 100%);
+            border: 2px solid var(--dorado);
+            border-radius: 1.5rem;
+            padding: 1.8rem 2rem;
+            margin: 1.5rem 0 2rem 0;
+            text-align: center;
+            box-shadow: 0 0 20px rgba(212, 175, 55, 0.2);
+            position: relative;
+            overflow: hidden;
+        }
+        .reuniones-banner::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(212,175,55,0.08) 0%, transparent 70%);
+            animation: pulse 4s ease-in-out infinite;
+        }
+        @keyframes pulse {
+            0%, 100% { opacity: 0.5; transform: scale(1); }
+            50% { opacity: 1; transform: scale(1.05); }
+        }
+        .reuniones-banner h2 {
+            font-size: 2rem;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+            margin-bottom: 0.8rem;
+            position: relative;
+            z-index: 1;
+        }
+        .reuniones-banner h2 i {
+            color: var(--dorado);
+            margin-right: 12px;
+        }
+        .reuniones-banner .hora-destacada {
+            font-size: 2.5rem;
+            font-weight: 900;
+            color: var(--dorado);
+            background: rgba(212, 175, 55, 0.12);
+            display: inline-block;
+            padding: 0.3rem 1.8rem;
+            border-radius: 60px;
+            margin: 0.8rem 0;
+            letter-spacing: 2px;
+            border: 1px solid var(--dorado);
+        }
+        .reuniones-banner .invitacion-final {
+            font-size: 1.3rem;
+            font-weight: 600;
+            margin-top: 0.8rem;
+            color: var(--texto-gris-claro);
+        }
+        .reuniones-banner .invitacion-final i {
+            color: var(--dorado);
+            margin: 0 6px;
+        }
+
+        /* Grid de dos columnas para texto y mapa */
+        .grid-dos-columnas {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            margin-top: 1rem;
+        }
+
+        /* Cita bíblica con borde delineado */
+        .cita-biblica {
+            background: rgba(255, 255, 255, 0.02);
+            padding: 1.8rem;
+            border-radius: 1.5rem;
+            margin-bottom: 1.5rem;
+            border: var(--borde-dorado);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+            height: fit-content;
+        }
+
+        .cita-biblica p {
+            font-size: 1.25rem;
+            font-style: italic;
+            color: var(--texto-gris-claro);
+            font-weight: 400;
+            line-height: 1.5;
+        }
+
+        .cita-biblica p i {
+            color: var(--dorado);
+            margin-right: 10px;
+            font-size: 1.1rem;
+        }
+
+        .referencia {
+            text-align: right;
+            font-weight: 700;
+            font-size: 0.95rem;
+            margin-top: 1rem;
+            color: var(--dorado);
+            letter-spacing: 0.5px;
+        }
+
+        /* Iconos decorativos */
+        .iconos-decorativos {
+            margin-top: 1rem;
+            display: flex;
+            gap: 24px;
+            font-size: 1.3rem;
+        }
+        .iconos-decorativos i {
+            color: var(--dorado);
+            transition: all 0.2s ease;
+            opacity: 0.7;
+        }
+        .iconos-decorativos i:hover {
+            opacity: 1;
+            transform: scale(1.1);
+            text-shadow: 0 0 8px rgba(212, 175, 55, 0.5);
+        }
+
+        /* Contacto información */
+        .contacto-info {
+            background: rgba(212, 175, 55, 0.06);
+            border-radius: 50px;
+            padding: 0.8rem 1.5rem;
+            margin-top: 1rem;
+            border: var(--borde-dorado);
+            display: inline-flex;
+            align-items: center;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .contacto-info i {
+            color: var(--dorado);
+            font-size: 0.9rem;
+        }
+
+        .contacto-info span {
+            color: var(--texto-gris-claro);
+            font-size: 0.9rem;
+        }
+
+        /* Mapa incrustado */
+        .mapa-container {
+            background: #0A0A0A;
+            border-radius: 1.5rem;
+            padding: 0.8rem;
+            border: var(--borde-dorado);
+            transition: 0.2s;
+            height: fit-content;
+        }
+        .mapa-container:hover {
+            border-color: var(--dorado);
+            box-shadow: 0 4px 12px rgba(212, 175, 55, 0.1);
+        }
+        .mapa-container iframe {
+            width: 100%;
+            border-radius: 1rem;
+            border: 0;
+            height: 320px;
+            filter: brightness(0.85) contrast(1.05);
+        }
+        .link-mapa-texto {
+            font-size: 0.75rem;
+            text-align: center;
+            margin-top: 0.6rem;
+        }
+        .link-mapa-texto a {
+            color: var(--dorado);
+            text-decoration: none;
+            font-weight: 600;
+            transition: color 0.2s;
+        }
+        .link-mapa-texto a i {
+            margin-right: 5px;
+        }
+        .link-mapa-texto a:hover {
+            color: var(--dorado-suave);
+            text-decoration: underline;
+        }
+
+        .separador {
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--dorado), transparent);
+            margin: 1.8rem 0 1rem 0;
+            opacity: 0.5;
+        }
+
+        /* Footer delineado */
+        .footer-sede {
+            background: #080808;
+            padding: 1.2rem 2.5rem;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            color: var(--texto-gris-medio);
+            font-size: 0.85rem;
+            border-top: var(--borde-dorado);
+            font-weight: 500;
+            gap: 1rem;
+        }
+
+        .footer-sede strong {
+            font-weight: 800;
+            color: var(--dorado);
+        }
+
+        .footer-sede i {
+            color: var(--dorado);
+            margin-right: 8px;
+            width: 1.2rem;
+        }
+
+        .frase-footer {
+            font-style: italic;
+            background: rgba(212, 175, 55, 0.08);
+            padding: 0.3rem 1.2rem;
+            border-radius: 30px;
+            color: var(--dorado);
+            border: var(--borde-dorado);
+        }
+
+        /* Responsive */
+        @media (max-width: 800px) {
+            .grid-dos-columnas {
+                grid-template-columns: 1fr;
+                gap: 1.5rem;
+            }
+            .header-iglesia {
+                padding: 1.8rem;
+            }
+            .header-iglesia h1 {
+                font-size: 1.8rem;
+            }
+            .contenido-principal {
+                padding: 1.8rem;
+            }
+            .mapa-container iframe {
+                height: 280px;
+            }
+            .reuniones-banner h2 {
+                font-size: 1.4rem;
+            }
+            .reuniones-banner .hora-destacada {
+                font-size: 1.8rem;
+            }
+        }
+
+        @media (max-width: 550px) {
+            body {
+                padding: 1rem;
+            }
+            .footer-sede {
+                flex-direction: column;
+                text-align: center;
+            }
+            .contacto-info {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 8px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="presentacion-card">
+        <!-- Encabezado -->
+        <div class="header-iglesia">
+            <h1>
+                <i class="fas fa-church"></i> 
+                IGLESIA CRISTIANA <br>“Senda de Valientes” <span style="font-weight:600; font-size:1.5rem;">· Sede Cajicá</span>
+            </h1>
+            <div class="direccion">
+                <i class="fas fa-map-pin"></i> Calle 3 # 2-53 piso 2, Cajicá, Cundinamarca, Colombia
+            </div>
+            <div class="ubicacion-actions">
+                <a href="https://maps.app.goo.gl/X8y2y7BsGpb7UWEs7" target="_blank" class="btn-maps principal" rel="noopener noreferrer">
+                    <i class="fas fa-directions"></i> Cómo llegar (Google Maps)
+                </a>
+                <a href="https://maps.app.goo.gl/X8y2y7BsGpb7UWEs7" target="_blank" class="btn-maps" rel="noopener noreferrer">
+                    <i class="fas fa-map-marked-alt"></i> Ver ubicación exacta
+                </a>
+                <a href="https://waze.com/ul?ll=4.91898,-74.028309&navigate=yes" target="_blank" class="btn-maps" rel="noopener noreferrer">
+                    <i class="fab fa-waze"></i> Waze
+                </a>
+            </div>
+        </div>
+
+        <!-- Contenido principal -->
+        <div class="contenido-principal">
+            <div class="familia-badge">
+                <i class="fas fa-heart"></i> FAMILIA DE FE
+            </div>
+            <div class="mensaje-bienvenida">
+                Más que una iglesia, <br>somos una familia.
+                <span>Bienvenido a tu casa 🏡</span>
+            </div>
+
+            <!-- ===== BANNER DESTACADO: NUESTRAS REUNIONES DOMINGO 10:00 AM, TE ESPERAMOS ===== -->
+            <div class="reuniones-banner">
+                <h2>
+                    <i class="fas fa-calendar-week"></i> 
+                    ¡NUESTRAS REUNIONES!
+                </h2>
+                <div class="hora-destacada">
+                    <i class="fas fa-clock"></i> DOMINGO 10:00 AM
+                </div>
+                <div class="invitacion-final">
+                    <i class="fas fa-heart"></i> 
+                    <strong>✨ TE ESPERAMOS ✨</strong>
+                    <i class="fas fa-heart"></i>
+                </div>
+            </div>
+            <!-- ===== FIN DEL BANNER ===== -->
+
+            <!-- Grid de dos columnas: cita bíblica + mapa -->
+            <div class="grid-dos-columnas">
+                <!-- Columna izquierda: Cita bíblica y contacto -->
+                <div>
+                    <div class="cita-biblica">
+                        <p><i class="fas fa-quote-left"></i> No os conforméis a este siglo, sino transformaos por medio de la renovación de vuestro entendimiento, para que comprobéis cuál sea la buena voluntad de Dios, agradable y perfecta.</p>
+                        <div class="referencia">— Romanos 12:2</div>
+                    </div>
+                    
+                    <div class="contacto-info">
+                        <i class="fas fa-phone-alt"></i> 
+                        <span>+57 311 456 7890</span>
+                        <i class="fas fa-envelope"></i>
+                        <span>contacto@senda.org</span>
+                        <i class="fas fa-clock"></i>
+                        <span>Domingos 10AM · ¡Te esperamos!</span>
+                    </div>
+
+                    <div class="iconos-decorativos">
+                        <i class="fas fa-hand-holding-heart"></i>
+                        <i class="fas fa-people-group"></i>
+                        <i class="fas fa-dove"></i>
+                        <i class="fas fa-praying-hands"></i>
+                    </div>
+                </div>
+
+                <!-- Columna derecha: Mapa -->
+                <div class="mapa-container">
+                    <iframe 
+                        title="Senda de Valientes Cajicá - Mapa oficial"
+                        loading="lazy" 
+                        allowfullscreen 
+                        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3976.119889238916!2d-74.03087712418472!3d4.918977441351089!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x8e407f6e1e4c3b3b%3A0x7b7c0d5f9e2a4c7a!2sCra.%203%20%232-53%2C%20Cajic%C3%A1%2C%20Cundinamarca%2C%20Colombia!5e0!3m2!1ses!2sco!4v1715200000000!5m2!1ses!2sco">
+                    </iframe>
+                    <div class="link-mapa-texto">
+                        📍 <a href="https://maps.app.goo.gl/X8y2y7BsGpb7UWEs7" target="_blank" rel="noopener noreferrer">
+                            <i class="fas fa-external-link-alt"></i> URL oficial: maps.app.goo.gl/X8y2y7BsGpb7UWEs7
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <div class="footer-sede">
+            <div><i class="fas fa-clock"></i> <strong>Reuniones:</strong> DOMINGO 10:00 AM · ¡TE ESPERAMOS!</div>
+            <div class="frase-footer"><i class="fas fa-cross"></i> “Senda de Valientes · Cajicá te espera”</div>
+            <div><i class="fas fa-map"></i> Piso 2 — entrada principal</div>
+        </div>
+    </div>
+    
+    <!-- Nota flotante -->
+    <div style="position: fixed; bottom: 16px; right: 20px; background: rgba(0,0,0,0.85); color: var(--dorado); font-size: 0.7rem; padding: 0.4rem 1.2rem; border-radius: 40px; backdrop-filter: blur(5px); border: var(--borde-dorado); font-weight: 500; z-index: 100;">
+        ⛪️ Senda de Valientes · <a href="https://maps.app.goo.gl/X8y2y7BsGpb7UWEs7" target="_blank" style="color: var(--dorado-suave); text-decoration: none;">📍 Ubicación oficial</a> · DOMINGO 10AM
+    </div>
+</body>
+</html>
